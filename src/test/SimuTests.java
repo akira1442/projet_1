@@ -17,14 +17,24 @@ public class SimuTests {
         int TAILLE = World.TAILLE;
 
         /*Init Proie */
-        for (int i = 0; i < nbProie; i++){
-            listAgent.add(new Proie("Poule", new Position(), 0, 100));
+        try {
+        	Thread tprey = new Thread(() -> {
+        		for (int i = 0; i < nbProie; i++){
+                	listAgent.add(new Proie("Poule", new Position(), 0, 100));
+                }
+            });
+
+        	/*Init Prédateur */
+        	Thread tpred = new Thread(() -> {
+                for (int i = 0; i < nbPredateur; i++){
+                    listAgent.add(new Predateur("Loup", new Position(), 0, 100));
+                }
+        	});
+        	
+        }catch (InterruptedException e) {
+        	e.printStackTrace();
         }
 
-        /*Init Prédateur */
-        for (int i = 0; i < nbPredateur; i++){
-            listAgent.add(new Predateur("Loup", new Position(), 0, 100));
-        }
         
         int[] direction = {-1,0,1};
         
