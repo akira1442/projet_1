@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import agent.*;
+import concu.AgentBlockingQueue;
 import phys.Position;
 import phys.World;
 
@@ -11,30 +12,32 @@ public class SimuTests {
     public static void main(String[] args) {
         
         List<Agent> listAgent = new ArrayList<>();
+        AgentBlockingQueue queue = new AgentBlockingQueue(listAgent);
         int nbProie = 0, nbPredateur = 4;
 
         /*Taille de la grille */
         int TAILLE = World.TAILLE;
 
-        /*Init Proie */
         try {
+            /*Init Proie */
         	Thread tprey = new Thread(() -> {
         		for (int i = 0; i < nbProie; i++){
-                	listAgent.add(new Proie("Poule", new Position(), 0, 100));
+                	queue.add(new Proie("Poule", new Position(), 0, 100));
                 }
             });
 
         	/*Init Prédateur */
         	Thread tpred = new Thread(() -> {
                 for (int i = 0; i < nbPredateur; i++){
-                    listAgent.add(new Predateur("Loup", new Position(), 0, 100));
+                    queue.add(new Predateur("Loup", new Position(), 0, 100));
                 }
         	});
-        	
+            
+            tpred.join();
+            tprey.join();
         }catch (InterruptedException e) {
         	e.printStackTrace();
         }
-
         
         int[] direction = {-1,0,1};
         

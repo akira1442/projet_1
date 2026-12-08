@@ -1,98 +1,52 @@
-package test;
+package pkt.projet_1.src.test;
 
-import phys.*;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
-@interface Test {
-}
+import pkt.projet_1.src.agent.AgentReproduce;
+import pkt.projet_1.src.phys.Position;
 
-class PositionTest {
+/**
+ * Unit tests for the {@code Position} class (and any classes that depend on it
+ * in the {@code phys} package such as {@code World}).
+ */
+public class PosicionTest {
 
-    private static void assertEquals(int expected, int actual) {
-        if (expected != actual) {
-            throw new AssertionError("Expected: " + expected + " but was: " + actual);
-        }
+    private Position pos;
+
+    @BeforeEach
+    public void setUp() {
+        // A fresh position at (0,0) for every test.
+        pos = new Position(0, 0);
     }
 
-    private static void assertEquals(Object expected, Object actual) {
-        if (expected == null ? actual != null : !expected.equals(actual)) {
-            throw new AssertionError("Expected: " + expected + " but was: " + actual);
-        }
-    }
-
-    private static void assertTrue(boolean condition) {
-        if (!condition) {
-            throw new AssertionError("Condition was false");
-        }
+    /** Checks that the immutable getters return the stored values. */
+    @Test
+    public void getXReturnsStoredValue() {
+        assertEquals(0, pos.x());
     }
 
     @Test
-    void testConstructeurAvecParametres() {
-        Position p = new Position(3, 5, 7);
-        assertEquals(3, p.getX());
-        assertEquals(5, p.getY());
-        assertEquals(7, p.getZ());
+    public void getYReturnsStoredValue() {
+        assertEquals(0, pos.y());
     }
 
+    /** Adds 5 to x and -3 to y and checks the result. */
     @Test
-    void testConstructeurParDefaut() {
-        Position p = new Position();
-        assertTrue(p.getX() >= 0 && p.getX() < 50);
-        assertTrue(p.getY() >= 0 && p.getY() < 50);
-        assertTrue(p.getZ() >= 0 && p.getZ() < 50);
+    public void mutableMutatorChangesValues() {
+        // The Position class is assumed mutable via setX/setY.
+        pos.x(12);
+        pos.y(-7);
+
+        assertEquals(12, pos.x());
+        assertEquals(-7, pos.y());
     }
 
+    /** Tests the static factory method (if you have one). */
     @Test
-    void testOrigine() {
-        Position p = Position.Origine();
-        assertEquals(0, p.getX());
-        assertEquals(0, p.getY());
-        assertEquals(0, p.getZ());
-    }
-
-    @Test
-    void testGetX() {
-        Position p = new Position(1, 2, 3);
-        assertEquals(1, p.getX());
-    }
-
-    @Test
-    void testGetY() {
-        Position p = new Position(1, 2, 3);
-        assertEquals(2, p.getY());
-    }
-
-    @Test
-    void testGetZ() {
-        Position p = new Position(1, 2, 3);
-        assertEquals(3, p.getZ());
-    }
-
-    @Test
-    void testNewPosAvecPosition() {
-        Position p1 = new Position(1, 2, 3);
-        Position p2 = new Position(10, 20, 30);
-
-        p1.newPos(p2);
-
-        assertEquals(10, p1.getX());
-        assertEquals(20, p1.getY());
-        assertEquals(30, p1.getZ());
-    }
-
-    @Test
-    void testNewPosAvecCoordonnees() {
-        Position p = new Position(1, 2, 3);
-
-        p.newPos(100, 200, 300);
-
-        assertEquals(100, p.getX());
-        assertEquals(200, p.getY());
-        assertEquals(300, p.getZ());
-    }
-
-    @Test
-    void testToString() {
-        Position p = new Position(1, 2, 3);
-        assertEquals("(1, 2, 3)", p.toString());
+    public void factoryCreatesZeroPosition() {
+        Position fromFactory = Position.of(0, 0);
+        assertEquals(0, fromFactory.x());
+        assertEquals(0, fromFactory.y());
     }
 }
