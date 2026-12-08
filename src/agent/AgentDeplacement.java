@@ -111,6 +111,11 @@ public class AgentDeplacement extends AgentDecorator{
         return super.getNeigbors();
     }
 
+    public int nbNeighbors(){
+
+        return super.nbNeighbors();
+    }
+
     @Override 
     public String toString(){
         return super.toString();

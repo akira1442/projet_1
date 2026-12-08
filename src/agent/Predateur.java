@@ -33,6 +33,10 @@ public class Predateur extends AgentAbstrait{
     @Override 
     public Agent reproduce(Agent partner){
 
+        if (partner == null){
+            return null;
+        }
+
         if (this.getSexe() != partner.getSexe() && this.getEnergie() >= 50 && partner.getEnergie() >= 50){
             if (this.getReproduceCD() == 0 && partner.getReproduceCD() == 0 && Math.random() < REPRODUCE_RATE){
                 Agent child = new Predateur("ChildProie", new Position(this.getPos().getX(), this.getPos().getY(), this.getPos().getZ()), 0, 100);
@@ -57,5 +61,11 @@ public class Predateur extends AgentAbstrait{
     public String toString(){
 
         return "Predateur " + super.toString();
+    }
+
+    @Override
+    public Agent[] getNeighbors() {
+        
+        return super.getNeigbors();
     }
 }

@@ -66,6 +66,11 @@ public abstract class AgentDecorator extends AgentAbstrait{
         agent.reproduceCD();
     }
 
+    public int nbNeighbors(){
+
+        return super.nbNeighbors();
+    }
+
     @Override 
     public String toString(){
 

@@ -19,4 +19,5 @@ public interface Agent{
     public void move();
     public void updateNeighbors(List<Agent> agents);
     public void energyExpend(int x);
+    public int nbNeighbors();
 }
