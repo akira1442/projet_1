@@ -45,6 +45,7 @@ public class SimuTests {
                 // #1 Deplacement
                 Agent a = new AgentDeplacement(tmp);
                 a.move();
+                a.updateNeighbors(listAgent);
                 System.out.println(a.toString());
 
                 // #2 Reproduction

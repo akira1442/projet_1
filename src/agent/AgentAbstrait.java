@@ -77,7 +77,7 @@ public abstract class AgentAbstrait implements Agent{
      * 3 4 5
      * 6 x 7
      * 0 1 2
-     * @see agent.Agent#updateNeighbors(java.util.List)
+     * @see agent.Agent.updateNeighbors(java.util.List)
      */
     public void updateNeighbors(List<Agent> agents){
         
@@ -87,15 +87,14 @@ public abstract class AgentAbstrait implements Agent{
         Position pos = new Position(this.getPos());
         for (int i = 0; i < 3; i++){
             for (int j = 0; j < 3; j++){ 
-                if (i == 0 && j == 0){
-                    continue;
-                }
                 pos.newPos(direction[i], direction[j], 0);
-                Agent tmp = Algo.agentPosFind(agents, pos);
-                if (tmp != null){
-                    this.addNeighbor(tmp, idx);
+                if (!pos.equals(this.getPos())){
+                    Agent tmp = Algo.agentPosFind(agents, pos);
+                    if (tmp != null){
+                        this.addNeighbor(tmp, idx);
+                    }
+                    idx++;
                 }
-                idx++;
             }
         }
 
@@ -157,7 +156,14 @@ public abstract class AgentAbstrait implements Agent{
 
     @Override
     public String toString(){
-
-        return String.format("%s, Position: %s, Energie: %d, Age: %d, Sexe: %d", this.name, this.getPos().toString(), this.energie, this.age, this.sexe);
+    	
+    	String s = "Voisin :" + this.nbNeighbors;
+    	
+    	for (int i = 0; i < this.neighbors.length; i++) {
+            if (this.neighbors[i] != null)
+    		    s = s + "\n		" + this.neighbors[i].getName() ;
+    	}
+    	
+        return String.format("%s, Position: %s, Energie: %d, Age: %d, Sexe: %d, %s", this.name, this.getPos().toString(), this.energie, this.age, this.sexe, s);
     }
 }
