@@ -94,7 +94,7 @@ public abstract class AgentAbstrait implements Agent{
                 if (direction[i] != 0 && direction[j] != 0){
                     pos.newPos(direction[i], direction[j], 0);
                     Agent tmp = Algo.agentPosFind(agents, pos);
-                    if (tmp != null){
+                    if (tmp != null && this.equals(tmp)){
                         this.addNeighbor(tmp, idx);
                     }
                     idx++;
@@ -169,5 +169,15 @@ public abstract class AgentAbstrait implements Agent{
     	}
     	
         return String.format("%s, Position: %s, Energie: %d, Age: %d, Sexe: %d, %s", this.name, this.getPos().toString(), this.energie, this.age, this.sexe, s);
+    }
+
+    public boolean equals(Agent obj){
+
+        if (obj instanceof AgentAbstrait){
+            AgentAbstrait other = (AgentAbstrait)obj;
+            return (this.name == other.getName()) && (this.age == other.getAge()) && (this.energie == other.getEnergie()) && (this.pos.equals(other.getPos())) && (this.sexe == other.getSexe());
+        }
+
+        return false;
     }
 }
