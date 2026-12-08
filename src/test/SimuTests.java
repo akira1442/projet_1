@@ -33,6 +33,9 @@ public class SimuTests {
                 }
         	});
             
+            tpred.start();
+            tprey.start();
+
             tpred.join();
             tprey.join();
         }catch (InterruptedException e) {
@@ -58,6 +61,7 @@ public class SimuTests {
                 // #1 Deplacement
                 Agent a = new AgentDeplacement(tmp);
                 a.move();
+                a.updateNeighbors(listAgent);
                 System.out.println(a.toString());
 
                 // #2 Reproduction

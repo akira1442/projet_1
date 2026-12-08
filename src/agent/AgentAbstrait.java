@@ -33,9 +33,13 @@ public abstract class AgentAbstrait implements Agent{
         this.energie = energie;
         this.reproduceCD = 5;
         this.sexe = (int)(Math.random() * 2);
-        this.neighbors = Stream.generate(() -> null).limit(8).toArray(AgentAbstrait[]::new);
+        this.neighbors = new Agent[8];
         this.nbNeighbors = 0;
         nbAgent++;
+
+        for (int i = 0; i < 8; i++){
+            this.neighbors[i] = null;
+        }
     }
 
     public AgentAbstrait(AgentAbstrait other){
@@ -75,8 +79,8 @@ public abstract class AgentAbstrait implements Agent{
     /**    (non-Javadoc)
      * Parcours du voisinage:
      * 6 7 8
-     * 1 x 2
-     * 3 4 5
+     * 4 x 5
+     * 1 2 3
      * @see agent.Agent#updateNeighbors(java.util.List)
      */
     public void updateNeighbors(List<Agent> agents){
@@ -84,18 +88,17 @@ public abstract class AgentAbstrait implements Agent{
         int idx = 0;
         int[] direction = {-1, 0, 1};
         
-        Position pos = new Position(this.getPos());
+        Position pos = this.getPos().clone();
         for (int i = 0; i < 3; i++){
             for (int j = 0; j < 3; j++){ 
-                if (i == 0 && j == 0){
-                    continue;
+                if (direction[i] != 0 && direction[j] != 0){
+                    pos.newPos(direction[i], direction[j], 0);
+                    Agent tmp = Algo.agentPosFind(agents, pos);
+                    if (tmp != null){
+                        this.addNeighbor(tmp, idx);
+                    }
+                    idx++;
                 }
-                pos.newPos(direction[i], direction[j], 0);
-                Agent tmp = Algo.agentPosFind(agents, pos);
-                if (tmp != null){
-                    this.addNeighbor(tmp, idx);
-                }
-                idx++;
             }
         }
 
@@ -161,7 +164,8 @@ public abstract class AgentAbstrait implements Agent{
     	String s = "Voisin :" + this.nbNeighbors;
     	
     	for (int i = 0; i < this.neighbors.length; i++) {
-    		s = s + "\n		" + this.neighbors[i].getName() ;
+            if (this.neighbors[i] != null)
+    		    s = s + "\n		" + this.neighbors[i].getName() ;
     	}
     	
         return String.format("%s, Position: %s, Energie: %d, Age: %d, Sexe: %d, %s", this.name, this.getPos().toString(), this.energie, this.age, this.sexe, s);
